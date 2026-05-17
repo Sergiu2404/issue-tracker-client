@@ -1,0 +1,170 @@
+.issue-card {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.issue-card:hover {
+  border-color: var(--border-dark);
+  box-shadow: var(--shadow-md);
+}
+
+/* Image column */
+.issue-card-image-col {
+  width: 120px;
+  flex-shrink: 0;
+  background: var(--bg);
+  position: relative;
+}
+
+.thumb-btn {
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 120px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.thumb-btn:hover .thumb-img {
+  transform: scale(1.06);
+}
+
+.thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26,23,20,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.thumb-btn:hover .thumb-overlay {
+  opacity: 1;
+}
+
+.thumb-overlay-icon {
+  color: #fff;
+  font-size: 1.4rem;
+  display: block;
+}
+
+.thumb-placeholder {
+  width: 100%;
+  min-height: 120px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+
+.thumb-placeholder-icon {
+  font-size: 1.8rem;
+  opacity: 0.3;
+}
+
+/* Body */
+.issue-card-body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.issue-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.issue-card-date {
+  font-size: 0.78rem;
+  color: var(--ink-light);
+}
+
+.issue-card-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--ink);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.issue-card-title:hover {
+  color: var(--accent);
+}
+
+.issue-card-desc {
+  font-size: 0.875rem;
+  color: var(--ink-mid);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.issue-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.issue-card-location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--ink-mid);
+}
+
+.icon-pin {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.issue-card-author {
+  font-size: 0.78rem;
+  color: var(--ink-light);
+  font-style: italic;
+}
+
+@media (max-width: 520px) {
+  .issue-card {
+    grid-template-columns: 90px 1fr;
+  }
+  .thumb-btn { min-height: 90px; }
+  .thumb-placeholder { min-height: 90px; }
+}
